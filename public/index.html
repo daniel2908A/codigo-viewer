@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Codigo</title>
+</head>
+<body style="text-align:center; margin-top:100px; font-family:Arial;">
+
+  <h2>Correo</h2>
+
+  <input id="email" placeholder="correo@gmail.com">
+  <br><br>
+
+  <button onclick="getCodigo()">Ver código</button>
+
+  <h1 id="codigo"></h1>
+
+  <script>
+    async function getCodigo() {
+      const res = await fetch('/codigo', {
+        method: 'POST'
+      });
+
+      const data = await res.json();
+
+      document.getElementById('codigo').innerText =
+        data.codigo || 'Sin código';
+    }
+  </script>
+
+</body>
+</html>
